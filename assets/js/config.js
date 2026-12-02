@@ -10,9 +10,9 @@
 ------------------------------------------------------------------ */
 window.SWIGGY_CONFIG = {
   // e.g. "https://abcdefghijklm.supabase.co"
-  supabaseUrl: "",
+  supabaseUrl: "https://hnoaazwixyoeoqnqvkqq.supabase.co",
   // e.g. "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...."
-  supabaseAnonKey: "",
+  supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhub2FhendpeHlvZW9xbnF2a3FxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxOTkzNjksImV4cCI6MjExMTc3NTM2OX0.UI8ywWOOWg7cXYQ-9dDhhoUvNc1LGCWtWlG7WDN1nY8",
 
   // Public Storage bucket that holds food photography.
   imageBucket: "swiggy-images",
@@ -26,5 +26,5 @@ window.SWIGGY_CONFIG = {
   instamartDeliveryFee: 25,
 
   // Demo mode: no Supabase = mock data + localStorage cart/orders.
-  demoMode: true,
+  demoMode: false,
 };
