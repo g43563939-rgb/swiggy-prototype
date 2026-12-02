@@ -1,0 +1,485 @@
+/* ------------------------------------------------------------------
+   Swiggy prototype — mock catalogue
+   ------------------------------------------------------------------
+   This file mirrors the shape of the Supabase tables in
+   supabase/schema.sql so it can be swapped for real queries later.
+   `image` is a Storage object path inside SWIGGY_CONFIG.imageBucket.
+   When Supabase is not configured the app renders generated artwork.
+------------------------------------------------------------------ */
+window.SWIGGY_DATA = {
+  categories: [
+    { id: "biryani", name: "Biryani", emoji: "🍛" },
+    { id: "pizza", name: "Pizza", emoji: "🍕" },
+    { id: "burger", name: "Burger", emoji: "🍔" },
+    { id: "chinese", name: "Chinese", emoji: "🥡" },
+    { id: "south-indian", name: "South Indian", emoji: "🥘" },
+    { id: "north-indian", name: "North Indian", emoji: "🍲" },
+    { id: "desserts", name: "Desserts", emoji: "🍰" },
+    { id: "rolls", name: "Rolls", emoji: "🌯" },
+    { id: "momos", name: "Momos", emoji: "🥟" },
+    { id: "healthy", name: "Healthy", emoji: "🥗" },
+    { id: "beverages", name: "Beverages", emoji: "🥤" },
+    { id: "ice-cream", name: "Ice Cream", emoji: "🍦" },
+  ],
+
+  offers: [
+    {
+      kicker: "Swiggy One",
+      title: "Free delivery on every order",
+      sub: "Plus extra 10% off at 4,000+ restaurants",
+      cta: "Join Swiggy One",
+      emoji: "🛵",
+      link: "#food",
+    },
+    {
+      kicker: "Instamart",
+      title: "Groceries in 10 minutes",
+      sub: "Fresh produce, snacks & daily essentials",
+      cta: "Shop now",
+      emoji: "🛒",
+      link: "#instamart",
+    },
+    {
+      kicker: "Dineout",
+      title: "Up to 40% off dining out",
+      sub: "Book a table at 2,000+ top restaurants",
+      cta: "Book a table",
+      emoji: "🍽️",
+      link: "#dineout",
+    },
+  ],
+
+  restaurants: [
+    {
+      id: "meghana",
+      name: "Meghana Foods",
+      cuisines: ["Biryani", "Andhra", "North Indian"],
+      categoryIds: ["biryani", "north-indian"],
+      rating: 4.5,
+      ratingCount: "12.4K",
+      eta: "30–35 mins",
+      distance: "2.8 km",
+      priceForTwo: 350,
+      area: "Indiranagar",
+      offer: "50% OFF",
+      offerSub: "UPTO ₹100",
+      veg: false,
+      promoted: true,
+      image: "restaurants/meghana-foods.jpg",
+      emoji: "🍛",
+      menu: [
+        {
+          section: "Biryani",
+          items: [
+            { id: "meg-1", name: "Chicken Boneless Biryani", price: 349, veg: false, rating: 4.6, ratingCount: "8.2K", desc: "Fragrant basmati rice layered with tender boneless chicken, served with raita and mirchi ka salan.", emoji: "🍗", bestseller: true },
+            { id: "meg-2", name: "Chicken Dum Biryani", price: 299, veg: false, rating: 4.5, ratingCount: "5.1K", desc: "Slow-cooked dum biryani with bone-in chicken, saffron and whole spices.", emoji: "🍛", bestseller: true },
+            { id: "meg-3", name: "Mutton Biryani", price: 399, veg: false, rating: 4.4, ratingCount: "1.8K", desc: "Rich mutton biryani cooked on dum with aromatic spices and fried onions.", emoji: "🥘" },
+            { id: "meg-4", name: "Veg Dum Biryani", price: 229, veg: true, rating: 4.1, ratingCount: "920", desc: "Seasonal vegetables and basmati rice slow-cooked with saffron and mint.", emoji: "🍚" },
+          ],
+        },
+        {
+          section: "Starters",
+          items: [
+            { id: "meg-5", name: "Chicken 65", price: 259, veg: false, rating: 4.5, ratingCount: "2.3K", desc: "Crispy fried chicken tossed with curry leaves, red chilli and yoghurt.", emoji: "🍗" },
+            { id: "meg-6", name: "Paneer 65", price: 219, veg: true, rating: 4.2, ratingCount: "640", desc: "Golden fried paneer cubes with curry leaf and chilli tempering.", emoji: "🧆" },
+          ],
+        },
+        {
+          section: "Andhra Meals",
+          items: [
+            { id: "meg-7", name: "Andhra Meal Box", price: 249, veg: true, rating: 4.3, ratingCount: "1.1K", desc: "Rice, sambar, rasam, poriyal, curd and appalam — a complete Andhra thali.", emoji: "🍱" },
+            { id: "meg-8", name: "Curd Rice", price: 149, veg: true, rating: 4.2, ratingCount: "480", desc: "Comforting curd rice tempered with mustard, ginger and curry leaves.", emoji: "🍚" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "truffles",
+      name: "Truffles",
+      cuisines: ["Burger", "American", "Cafe"],
+      categoryIds: ["burger", "beverages"],
+      rating: 4.6,
+      ratingCount: "18.9K",
+      eta: "20–25 mins",
+      distance: "1.6 km",
+      priceForTwo: 300,
+      area: "Koramangala",
+      offer: "BUY 1 GET 1",
+      offerSub: "ON SELECT BURGERS",
+      veg: false,
+      promoted: false,
+      image: "restaurants/truffles.jpg",
+      emoji: "🍔",
+      menu: [
+        {
+          section: "Burgers",
+          items: [
+            { id: "tru-1", name: "All American Cheese Burger", price: 249, veg: false, rating: 4.7, ratingCount: "6.4K", desc: "Double chicken patty, cheddar, lettuce, tomato and house burger sauce.", emoji: "🍔", bestseller: true },
+            { id: "tru-2", name: "Crunchy Chicken Burger", price: 229, veg: false, rating: 4.5, ratingCount: "4.2K", desc: "Buttermilk-fried chicken thigh with slaw and spicy mayo.", emoji: "🍔" },
+            { id: "tru-3", name: "Peri Peri Chicken Burger", price: 259, veg: false, rating: 4.4, ratingCount: "2.1K", desc: "Grilled chicken patty, peri peri dust and jalapeños.", emoji: "🌶️" },
+            { id: "tru-4", name: "Veg Cheese Burger", price: 199, veg: true, rating: 4.2, ratingCount: "1.3K", desc: "Crunchy veg patty, cheese slice and fresh veggies.", emoji: "🥬" },
+          ],
+        },
+        {
+          section: "Sides",
+          items: [
+            { id: "tru-5", name: "Peri Peri Fries", price: 129, veg: true, rating: 4.4, ratingCount: "2.7K", desc: "Crispy fries tossed in peri peri seasoning.", emoji: "🍟", bestseller: true },
+            { id: "tru-6", name: "Chicken Wings (6 pc)", price: 249, veg: false, rating: 4.5, ratingCount: "1.9K", desc: "Sticky barbecue wings with a side of ranch dip.", emoji: "🍗" },
+          ],
+        },
+        {
+          section: "Shakes & Coffee",
+          items: [
+            { id: "tru-7", name: "Oreo Shake", price: 169, veg: true, rating: 4.6, ratingCount: "3.1K", desc: "Thick vanilla shake blended with Oreo crumble and whipped cream.", emoji: "🥤" },
+            { id: "tru-8", name: "Cold Coffee", price: 149, veg: true, rating: 4.3, ratingCount: "1.2K", desc: "Chilled brewed coffee with milk and a hint of cocoa.", emoji: "☕" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "rameshwaram",
+      name: "The Rameshwaram Cafe",
+      cuisines: ["South Indian", "Beverages"],
+      categoryIds: ["south-indian", "beverages"],
+      rating: 4.6,
+      ratingCount: "22.1K",
+      eta: "25–30 mins",
+      distance: "3.4 km",
+      priceForTwo: 250,
+      area: "Indiranagar",
+      offer: "FLAT ₹75 OFF",
+      offerSub: "ABOVE ₹249",
+      veg: true,
+      promoted: true,
+      image: "restaurants/rameshwaram-cafe.jpg",
+      emoji: "🥘",
+      menu: [
+        {
+          section: "Idli & Dosa",
+          items: [
+            { id: "ram-1", name: "Ghee Podi Idli", price: 149, veg: true, rating: 4.7, ratingCount: "9.8K", desc: "Mini idlis tossed in gunpowder podi and generous amounts of ghee.", emoji: "🍥", bestseller: true },
+            { id: "ram-2", name: "Butter Masala Dosa", price: 179, veg: true, rating: 4.6, ratingCount: "7.2K", desc: "Crisp dosa with potato masala, butter and coconut chutney.", emoji: "🥞", bestseller: true },
+            { id: "ram-3", name: "Plain Dosa", price: 99, veg: true, rating: 4.4, ratingCount: "3.4K", desc: "Thin, crisp rice crepe served with sambar and chutney.", emoji: "🥞" },
+            { id: "ram-4", name: "Rava Idli", price: 129, veg: true, rating: 4.3, ratingCount: "1.6K", desc: "Steamed semolina idli with cashews and curry leaves.", emoji: "🍥" },
+          ],
+        },
+        {
+          section: "Beverages",
+          items: [
+            { id: "ram-5", name: "Filter Coffee", price: 59, veg: true, rating: 4.7, ratingCount: "5.5K", desc: "Strong South Indian filter decoction with frothy milk.", emoji: "☕", bestseller: true },
+            { id: "ram-6", name: "Badam Milk", price: 89, veg: true, rating: 4.4, ratingCount: "1.1K", desc: "Chilled almond milk with saffron and cardamom.", emoji: "🥛" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "corner-house",
+      name: "Corner House Ice Cream",
+      cuisines: ["Ice Cream", "Desserts"],
+      categoryIds: ["desserts", "ice-cream"],
+      rating: 4.7,
+      ratingCount: "9.3K",
+      eta: "15–20 mins",
+      distance: "1.1 km",
+      priceForTwo: 200,
+      area: "Jayanagar",
+      offer: "30% OFF",
+      offerSub: "UPTO ₹75",
+      veg: true,
+      promoted: false,
+      image: "restaurants/corner-house.jpg",
+      emoji: "🍨",
+      menu: [
+        {
+          section: "Sundaes",
+          items: [
+            { id: "cor-1", name: "Death By Chocolate", price: 199, veg: true, rating: 4.8, ratingCount: "7.7K", desc: "Legendary sundae with chocolate ice cream, fudge, nuts and a brownie.", emoji: "🍫", bestseller: true },
+            { id: "cor-2", name: "Hot Fudge Sundae", price: 179, veg: true, rating: 4.6, ratingCount: "2.4K", desc: "Vanilla ice cream drowned in warm chocolate fudge.", emoji: "🍨" },
+            { id: "cor-3", name: "Fruit Salad with Ice Cream", price: 159, veg: true, rating: 4.5, ratingCount: "1.5K", desc: "Seasonal fruit bowl topped with vanilla ice cream.", emoji: "🍓" },
+          ],
+        },
+        {
+          section: "Cones",
+          items: [
+            { id: "cor-4", name: "Vanilla Cone", price: 60, veg: true, rating: 4.3, ratingCount: "860", desc: "Classic vanilla scoop in a crisp waffle cone.", emoji: "🍦" },
+            { id: "cor-5", name: "Choco Chip Cone", price: 80, veg: true, rating: 4.5, ratingCount: "1.2K", desc: "Vanilla ice cream loaded with chocolate chips.", emoji: "🍦" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "empire",
+      name: "Empire Restaurant",
+      cuisines: ["Biryani", "North Indian", "Mughlai"],
+      categoryIds: ["biryani", "north-indian"],
+      rating: 4.2,
+      ratingCount: "15.6K",
+      eta: "30–35 mins",
+      distance: "4.1 km",
+      priceForTwo: 300,
+      area: "Frazer Town",
+      offer: "₹125 OFF",
+      offerSub: "ABOVE ₹249",
+      veg: false,
+      promoted: false,
+      image: "restaurants/empire.jpg",
+      emoji: "🍢",
+      menu: [
+        {
+          section: "Biryani",
+          items: [
+            { id: "emp-1", name: "Chicken Biryani", price: 269, veg: false, rating: 4.3, ratingCount: "6.8K", desc: "Late-night favourite biryani with juicy chicken and fragrant rice.", emoji: "🍛", bestseller: true },
+            { id: "emp-2", name: "Egg Biryani", price: 199, veg: false, rating: 4.0, ratingCount: "1.4K", desc: "Spiced rice with boiled eggs and caramelised onions.", emoji: "🥚" },
+          ],
+        },
+        {
+          section: "Kebabs & Starters",
+          items: [
+            { id: "emp-3", name: "Chicken Kabab", price: 219, veg: false, rating: 4.4, ratingCount: "2.9K", desc: "Char-grilled chicken kababs with mint chutney.", emoji: "🍢", bestseller: true },
+            { id: "emp-4", name: "Gobi Manchurian", price: 189, veg: true, rating: 4.1, ratingCount: "1.1K", desc: "Crispy cauliflower tossed in tangy Indo-Chinese sauce.", emoji: "🥦" },
+          ],
+        },
+        {
+          section: "Breads",
+          items: [
+            { id: "emp-5", name: "Butter Naan", price: 49, veg: true, rating: 4.2, ratingCount: "780", desc: "Soft tandoori naan brushed with butter.", emoji: "🫓" },
+            { id: "emp-6", name: "Tandoori Roti", price: 35, veg: true, rating: 4.0, ratingCount: "410", desc: "Whole wheat roti straight from the tandoor.", emoji: "🫓" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "leon-grill",
+      name: "Leon Grill",
+      cuisines: ["Burger", "Grills", "Wraps"],
+      categoryIds: ["burger", "rolls", "healthy"],
+      rating: 4.3,
+      ratingCount: "8.7K",
+      eta: "25–30 mins",
+      distance: "2.2 km",
+      priceForTwo: 350,
+      area: "HSR Layout",
+      offer: "20% OFF",
+      offerSub: "UPTO ₹100",
+      veg: false,
+      promoted: false,
+      image: "restaurants/leon-grill.jpg",
+      emoji: "🍗",
+      menu: [
+        {
+          section: "Grills",
+          items: [
+            { id: "leo-1", name: "Grilled Chicken Burger", price: 259, veg: false, rating: 4.4, ratingCount: "2.6K", desc: "Flame-grilled chicken patty with lettuce and smoky mayo.", emoji: "🍔", bestseller: true },
+            { id: "leo-2", name: "Chicken Steak", price: 329, veg: false, rating: 4.3, ratingCount: "1.2K", desc: "Herb-marinated chicken steak with pepper sauce and veggies.", emoji: "🥩" },
+            { id: "leo-3", name: "Peri Peri Chicken", price: 299, veg: false, rating: 4.5, ratingCount: "1.9K", desc: "Half chicken grilled with fiery peri peri marinade.", emoji: "🌶️", bestseller: true },
+          ],
+        },
+        {
+          section: "Wraps",
+          items: [
+            { id: "leo-4", name: "Chicken Shawarma Wrap", price: 219, veg: false, rating: 4.2, ratingCount: "1.5K", desc: "Pita wrap with shawarma chicken, garlic sauce and pickles.", emoji: "🌯" },
+            { id: "leo-5", name: "Veg Falafel Wrap", price: 189, veg: true, rating: 4.0, ratingCount: "620", desc: "Crispy falafel, hummus and fresh salad in a warm wrap.", emoji: "🌯" },
+          ],
+        },
+        {
+          section: "Sides",
+          items: [
+            { id: "leo-6", name: "Peri Peri Fries", price: 129, veg: true, rating: 4.3, ratingCount: "1.8K", desc: "Crispy fries with peri peri seasoning.", emoji: "🍟" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "beijing-bites",
+      name: "Beijing Bites",
+      cuisines: ["Chinese", "Asian"],
+      categoryIds: ["chinese", "momos"],
+      rating: 4.1,
+      ratingCount: "6.2K",
+      eta: "30–35 mins",
+      distance: "3.9 km",
+      priceForTwo: 400,
+      area: "Whitefield",
+      offer: "FLAT 15% OFF",
+      offerSub: "ON ALL ORDERS",
+      veg: false,
+      promoted: false,
+      image: "restaurants/beijing-bites.jpg",
+      emoji: "🥡",
+      menu: [
+        {
+          section: "Starters",
+          items: [
+            { id: "bei-1", name: "Chilli Chicken", price: 269, veg: false, rating: 4.2, ratingCount: "2.1K", desc: "Indo-Chinese chilli chicken with capsicum and spring onion.", emoji: "🍗", bestseller: true },
+            { id: "bei-2", name: "Veg Spring Rolls", price: 179, veg: true, rating: 4.0, ratingCount: "840", desc: "Crispy rolls stuffed with shredded vegetables.", emoji: "🥟" },
+            { id: "bei-3", name: "Chicken Momos (8 pc)", price: 199, veg: false, rating: 4.3, ratingCount: "1.6K", desc: "Steamed dumplings with spicy red chutney.", emoji: "🥟", bestseller: true },
+          ],
+        },
+        {
+          section: "Mains",
+          items: [
+            { id: "bei-4", name: "Schezwan Fried Rice", price: 229, veg: true, rating: 4.1, ratingCount: "1.3K", desc: "Wok-tossed rice with schezwan sauce and vegetables.", emoji: "🍚" },
+            { id: "bei-5", name: "Chicken Hakka Noodles", price: 219, veg: false, rating: 4.0, ratingCount: "980", desc: "Stir-fried noodles with chicken and crunchy veggies.", emoji: "🍜" },
+            { id: "bei-6", name: "Chilli Paneer", price: 239, veg: true, rating: 4.2, ratingCount: "760", desc: "Paneer cubes in a spicy, glossy chilli sauce.", emoji: "🧆" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "naturals",
+      name: "Naturals Ice Cream",
+      cuisines: ["Ice Cream", "Desserts"],
+      categoryIds: ["desserts", "ice-cream"],
+      rating: 4.6,
+      ratingCount: "11.2K",
+      eta: "20–25 mins",
+      distance: "2.7 km",
+      priceForTwo: 180,
+      area: "Koramangala",
+      offer: "FREE DELIVERY",
+      offerSub: "ON ORDERS ABOVE ₹199",
+      veg: true,
+      promoted: false,
+      image: "restaurants/naturals.jpg",
+      emoji: "🍦",
+      menu: [
+        {
+          section: "Scoops",
+          items: [
+            { id: "nat-1", name: "Tender Coconut", price: 120, veg: true, rating: 4.8, ratingCount: "5.6K", desc: "Fresh tender coconut scoops made with real fruit.", emoji: "🥥", bestseller: true },
+            { id: "nat-2", name: "Sitaphal", price: 130, veg: true, rating: 4.7, ratingCount: "4.1K", desc: "Seasonal custard apple ice cream, churned fresh.", emoji: "🍨", bestseller: true },
+            { id: "nat-3", name: "Mango", price: 120, veg: true, rating: 4.6, ratingCount: "3.3K", desc: "Alphonso mango scoops with no artificial flavouring.", emoji: "🥭" },
+            { id: "nat-4", name: "Jackfruit", price: 130, veg: true, rating: 4.4, ratingCount: "980", desc: "Sweet jackfruit blended into creamy ice cream.", emoji: "🍈" },
+          ],
+        },
+        {
+          section: "Family Packs",
+          items: [
+            { id: "nat-5", name: "Tender Coconut 500ml", price: 349, veg: true, rating: 4.7, ratingCount: "1.2K", desc: "Take-home tub of the crowd favourite.", emoji: "🥥" },
+            { id: "nat-6", name: "Sitaphal 500ml", price: 379, veg: true, rating: 4.6, ratingCount: "860", desc: "Family-size sitaphal tub.", emoji: "🍨" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "udupi-grand",
+      name: "Udupi Grand",
+      cuisines: ["South Indian", "North Indian"],
+      categoryIds: ["south-indian", "north-indian", "healthy"],
+      rating: 4.4,
+      ratingCount: "5.9K",
+      eta: "25–30 mins",
+      distance: "2.9 km",
+      priceForTwo: 220,
+      area: "Malleshwaram",
+      offer: "₹50 OFF",
+      offerSub: "ABOVE ₹199",
+      veg: true,
+      promoted: false,
+      image: "restaurants/udupi-grand.jpg",
+      emoji: "🍽️",
+      menu: [
+        {
+          section: "Breakfast",
+          items: [
+            { id: "udu-1", name: "Masala Dosa", price: 109, veg: true, rating: 4.5, ratingCount: "2.8K", desc: "Crisp dosa with spiced potato filling and chutneys.", emoji: "🥞", bestseller: true },
+            { id: "udu-2", name: "Set Dosa (3 pc)", price: 119, veg: true, rating: 4.3, ratingCount: "1.4K", desc: "Soft, spongy dosas served with saagu and chutney.", emoji: "🥞" },
+            { id: "udu-3", name: "Idli Vada", price: 89, veg: true, rating: 4.2, ratingCount: "1.1K", desc: "Two idlis and one medu vada with sambar.", emoji: "🍥" },
+            { id: "udu-4", name: "Pongal", price: 99, veg: true, rating: 4.3, ratingCount: "720", desc: "Creamy rice and moong dal pongal with ghee and pepper.", emoji: "🍚" },
+          ],
+        },
+        {
+          section: "Thali",
+          items: [
+            { id: "udu-5", name: "South Indian Thali", price: 199, veg: true, rating: 4.4, ratingCount: "980", desc: "Rice, sambar, rasam, poriyal, curd, papad and sweet.", emoji: "🍱", bestseller: true },
+            { id: "udu-6", name: "North Indian Thali", price: 229, veg: true, rating: 4.1, ratingCount: "540", desc: "Roti, rice, dal, paneer curry, salad and dessert.", emoji: "🍱" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "punjabi-rasoi",
+      name: "Punjabi Rasoi",
+      cuisines: ["North Indian", "Punjabi"],
+      categoryIds: ["north-indian", "biryani"],
+      rating: 4.3,
+      ratingCount: "7.4K",
+      eta: "30–35 mins",
+      distance: "4.5 km",
+      priceForTwo: 320,
+      area: "Marathahalli",
+      offer: "50% OFF",
+      offerSub: "UPTO ₹120",
+      veg: false,
+      promoted: false,
+      image: "restaurants/punjabi-rasoi.jpg",
+      emoji: "🍲",
+      menu: [
+        {
+          section: "Curries",
+          items: [
+            { id: "pun-1", name: "Butter Chicken", price: 329, veg: false, rating: 4.6, ratingCount: "3.9K", desc: "Tandoori chicken simmered in a silky tomato-butter gravy.", emoji: "🍗", bestseller: true },
+            { id: "pun-2", name: "Dal Makhani", price: 249, veg: true, rating: 4.5, ratingCount: "2.2K", desc: "Black lentils slow-cooked overnight with butter and cream.", emoji: "🍲", bestseller: true },
+            { id: "pun-3", name: "Paneer Butter Masala", price: 289, veg: true, rating: 4.4, ratingCount: "1.7K", desc: "Paneer cubes in a rich, creamy tomato gravy.", emoji: "🧆" },
+          ],
+        },
+        {
+          section: "Breads & Rice",
+          items: [
+            { id: "pun-4", name: "Butter Naan", price: 55, veg: true, rating: 4.3, ratingCount: "1.1K", desc: "Soft naan with a generous brush of butter.", emoji: "🫓" },
+            { id: "pun-5", name: "Laccha Paratha", price: 49, veg: true, rating: 4.2, ratingCount: "640", desc: "Flaky layered whole wheat paratha.", emoji: "🫓" },
+            { id: "pun-6", name: "Jeera Rice", price: 149, veg: true, rating: 4.1, ratingCount: "520", desc: "Basmati rice tempered with cumin and ghee.", emoji: "🍚" },
+          ],
+        },
+      ],
+    },
+  ],
+
+  instamartCategories: [
+    { id: "dairy", name: "Dairy & Bread", emoji: "🥛" },
+    { id: "snacks", name: "Snacks", emoji: "🍿" },
+    { id: "staples", name: "Staples", emoji: "🌾" },
+    { id: "produce", name: "Fruits & Veg", emoji: "🍎" },
+    { id: "home", name: "Home Care", emoji: "🧴" },
+  ],
+
+  instamartItems: [
+    { id: "ins-1", name: "Amul Taaza Toned Milk", unit: "500 ml", price: 27, mrp: 29, emoji: "🥛", category: "dairy", image: "instamart/amul-milk.jpg" },
+    { id: "ins-2", name: "Britannia Brown Bread", unit: "400 g", price: 45, mrp: 50, emoji: "🍞", category: "dairy", image: "instamart/brown-bread.jpg" },
+    { id: "ins-3", name: "Amul Butter", unit: "100 g", price: 62, mrp: 66, emoji: "🧈", category: "dairy", image: "instamart/amul-butter.jpg" },
+    { id: "ins-4", name: "Farm Eggs", unit: "6 pcs", price: 48, mrp: 54, emoji: "🥚", category: "dairy", image: "instamart/eggs.jpg" },
+    { id: "ins-5", name: "Maggi 2-Minute Noodles", unit: "70 g", price: 14, mrp: 15, emoji: "🍜", category: "snacks", image: "instamart/maggi.jpg" },
+    { id: "ins-6", name: "Lay's Classic Salted", unit: "52 g", price: 20, mrp: 20, emoji: "🥔", category: "snacks", image: "instamart/lays.jpg" },
+    { id: "ins-7", name: "Coca-Cola", unit: "750 ml", price: 40, mrp: 45, emoji: "🥤", category: "snacks", image: "instamart/coca-cola.jpg" },
+    { id: "ins-8", name: "Aashirvaad Atta", unit: "5 kg", price: 279, mrp: 320, emoji: "🌾", category: "staples", image: "instamart/atta.jpg" },
+    { id: "ins-9", name: "Tata Salt", unit: "1 kg", price: 28, mrp: 30, emoji: "🧂", category: "staples", image: "instamart/tata-salt.jpg" },
+    { id: "ins-10", name: "Fortune Sunflower Oil", unit: "1 L", price: 139, mrp: 160, emoji: "🫒", category: "staples", image: "instamart/sunflower-oil.jpg" },
+    { id: "ins-11", name: "Bananas", unit: "6 pcs", price: 60, mrp: 72, emoji: "🍌", category: "produce", image: "instamart/bananas.jpg" },
+    { id: "ins-12", name: "Tomatoes", unit: "500 g", price: 35, mrp: 42, emoji: "🍅", category: "produce", image: "instamart/tomatoes.jpg" },
+    { id: "ins-13", name: "Onions", unit: "1 kg", price: 39, mrp: 48, emoji: "🧅", category: "produce", image: "instamart/onions.jpg" },
+    { id: "ins-14", name: "Surf Excel Easy Wash", unit: "1 kg", price: 129, mrp: 145, emoji: "🧴", category: "home", image: "instamart/surf-excel.jpg" },
+    { id: "ins-15", name: "Colgate Strong Teeth", unit: "100 g", price: 65, mrp: 72, emoji: "🪥", category: "home", image: "instamart/colgate.jpg" },
+  ],
+
+  dineout: [
+    { id: "din-1", name: "Toast & Tonic", cuisines: "Modern Indian · Bar", area: "Indiranagar", rating: 4.6, priceForTwo: 1800, offer: "Up to 25% off", emoji: "🍸", image: "dineout/toast-tonic.jpg", slots: ["12:30 PM", "1:00 PM", "7:30 PM", "8:00 PM", "9:00 PM"] },
+    { id: "din-2", name: "Byg Brewski Brewing Co.", cuisines: "Microbrewery · Continental", area: "Hennur", rating: 4.5, priceForTwo: 2000, offer: "Flat 20% off", emoji: "🍺", image: "dineout/byg-brewski.jpg", slots: ["1:00 PM", "6:30 PM", "7:00 PM", "8:30 PM"] },
+    { id: "din-3", name: "Spice Terrace", cuisines: "North Indian · Rooftop", area: "MG Road", rating: 4.4, priceForTwo: 2400, offer: "Up to 30% off", emoji: "🌶️", image: "dineout/spice-terrace.jpg", slots: ["12:00 PM", "1:30 PM", "7:00 PM", "9:00 PM"] },
+    { id: "din-4", name: "The Humming Tree", cuisines: "Cafe · Live Music", area: "Indiranagar", rating: 4.3, priceForTwo: 1200, offer: "Flat 15% off", emoji: "🎶", image: "dineout/humming-tree.jpg", slots: ["11:30 AM", "4:00 PM", "6:30 PM", "8:00 PM"] },
+    { id: "din-5", name: "Coorg Cafe", cuisines: "Coastal · South Indian", area: "Jayanagar", rating: 4.5, priceForTwo: 900, offer: "Up to 20% off", emoji: "☕", image: "dineout/coorg-cafe.jpg", slots: ["12:30 PM", "2:00 PM", "7:30 PM"] },
+    { id: "din-6", name: "ZLB 23", cuisines: "Asian · Sushi", area: "Whitefield", rating: 4.2, priceForTwo: 2200, offer: "Flat 25% off", emoji: "🍣", image: "dineout/zlb-23.jpg", slots: ["1:00 PM", "7:00 PM", "8:30 PM", "9:30 PM"] },
+  ],
+
+  coupons: {
+    WELCOME50: { code: "WELCOME50", kind: "percent", value: 0.5, max: 120, min: 199, label: "50% off up to ₹120" },
+    SWIGGYIT: { code: "SWIGGYIT", kind: "percent", value: 0.2, max: 100, min: 299, label: "20% off up to ₹100" },
+    FREEDEL: { code: "FREEDEL", kind: "delivery", value: 0, max: 0, min: 199, label: "Free delivery" },
+    INSTA10: { code: "INSTA10", kind: "percent", value: 0.1, max: 60, min: 149, label: "10% off up to ₹60" },
+  },
+
+  locations: [
+    { label: "Home", address: "Indiranagar, Bengaluru 560038" },
+    { label: "Work", address: "Koramangala 5th Block, Bengaluru 560095" },
+    { label: "Other", address: "HSR Layout Sector 2, Bengaluru 560102" },
+  ],
+};

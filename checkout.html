@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fc8019">
+  <title>Checkout · Swiggy</title>
+  <meta name="description" content="Review your order and check out securely.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23fc8019'/%3E%3Ctext x='50%25' y='54%25' font-size='34' text-anchor='middle' dominant-baseline='middle'%3E%F0%9F%8D%B4%3C/text%3E%3C/svg%3E">
+</head>
+<body data-page="checkout">
+
+  <header class="simple-topbar">
+    <div class="simple-topbar-inner">
+      <a class="icon-btn" href="index.html" aria-label="Back to restaurants">‹</a>
+      <div>
+        <div class="simple-title">Checkout</div>
+        <div class="simple-sub">Review, address &amp; payment</div>
+      </div>
+      <span class="secure-pill">🔒 Secure checkout</span>
+    </div>
+  </header>
+
+  <main class="page" style="padding-bottom:120px">
+    <div class="co-grid" id="coGrid">
+
+      <div>
+        <section class="card">
+          <div class="card-title"><span class="step-no">1</span> Delivery address</div>
+          <form id="addrForm" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-name">Full name</label>
+                <input id="f-name" name="name" autocomplete="name" placeholder="Your name">
+                <span class="err"></span>
+              </div>
+              <div class="field">
+                <label for="f-phone">Mobile number</label>
+                <input id="f-phone" name="phone" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit number">
+                <span class="err"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-label">Save address as</label>
+              <select id="f-label" name="label">
+                <option value="Home">Home</option>
+                <option value="Work">Work</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="f-line1">Flat / House no., Building, Street</label>
+              <input id="f-line1" name="line1" autocomplete="address-line1" placeholder="e.g. 402, Sunrise Apartments, 12th Main">
+              <span class="err"></span>
+            </div>
+
+            <div class="field">
+              <label for="f-line2">Area / Landmark <span style="font-weight:500;color:var(--text-3)">(optional)</span></label>
+              <input id="f-line2" name="line2" autocomplete="address-line2" placeholder="e.g. Near Indiranagar Metro">
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="f-city">City</label>
+                <input id="f-city" name="city" autocomplete="address-level2" value="Bengaluru">
+              </div>
+              <div class="field">
+                <label for="f-pincode">Pincode</label>
+                <input id="f-pincode" name="pincode" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="560038">
+                <span class="err"></span>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-title"><span class="step-no">2</span> Your order</div>
+          <div id="coItems"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-title"><span class="step-no">3</span> Payment method</div>
+
+          <label class="pay-option selected" data-pay="UPI">
+            <input type="radio" name="payment" value="UPI" checked>
+            <span class="po-ico">📱</span>
+            <span><span class="po-name">UPI</span><br><span class="po-sub">GPay, PhonePe, Paytm &amp; more</span></span>
+          </label>
+
+          <label class="pay-option" data-pay="Card">
+            <input type="radio" name="payment" value="Card">
+            <span class="po-ico">💳</span>
+            <span><span class="po-name">Credit / Debit card</span><br><span class="po-sub">Visa, Mastercard, RuPay</span></span>
+          </label>
+
+          <label class="pay-option" data-pay="Cash">
+            <input type="radio" name="payment" value="Cash">
+            <span class="po-ico">💵</span>
+            <span><span class="po-name">Cash on delivery</span><br><span class="po-sub">Pay when your order arrives</span></span>
+          </label>
+
+          <label class="pay-option" data-pay="Swiggy Money">
+            <input type="radio" name="payment" value="Swiggy Money">
+            <span class="po-ico">🪙</span>
+            <span><span class="po-name">Swiggy Money</span><br><span class="po-sub">Balance ₹0 · add money at checkout</span></span>
+          </label>
+        </section>
+      </div>
+
+      <aside>
+        <div class="card bill" id="billBox"></div>
+        <div class="card" style="margin-top:16px">
+          <div class="card-title">Delivery in 30–35 mins</div>
+          <p style="font-size:12px;color:var(--text-2);line-height:1.6">
+            Your order is prepared fresh and delivered by a Swiggy partner.
+            Live tracking starts as soon as the restaurant accepts your order.
+          </p>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <div class="co-actions-mobile">
+    <div class="amt">To pay <b id="mobileTotal">₹0</b></div>
+    <button class="btn-primary" id="placeOrderMobile">Place order</button>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
